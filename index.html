@@ -290,6 +290,11 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <input type="file" accept="image/*" multiple hidden id="files"><dialog id="album"><div class="row"><strong>主题设计</strong><button id="closeAlbum" class="link">关闭</button></div><div id="gallery"></div><small>选择后可换色。照片排列、文字和贴纸保持不变。</small></dialog><dialog id="layouts"><div class="row"><strong>选择照片排列 · 白底预览</strong><button id="layoutClose" class="link">关闭</button></div><div id="layoutBase"></div><div id="layoutGrid"></div><small>白底示例展示复古蜡笔拼贴。切换排列会保留当前主题和照片。</small></dialog><style>
 #box{width:min(414px,94vw);max-height:94vh;max-height:94dvh;padding:18px 20px 16px;color:#392f2b;overscroll-behavior:contain}
 #box::backdrop{background:#1f241f66}
+#box .fileLink{display:block;text-decoration:none;text-align:center;background:#235342;color:white;padding:13px 8px;border-radius:12px;font-weight:600;font-size:15px;margin:8px 0;touch-action:manipulation}
+#box #stillResult{max-height:36dvh;max-width:100%;object-fit:contain}
+#box #stillResult,#box #animationResult{-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#box .saveStatus{font-size:13px;color:#35574b;line-height:1.55;margin:8px 0;text-align:center}
+#box .saveStatus:empty{display:none}
 #exportHeading{font:700 21px "Songti SC",serif;letter-spacing:.06em}
 #saveChoices{display:grid;grid-template-columns:1fr 1.28fr 1fr;padding:4px;background:#f0eee6;border-radius:14px;gap:3px;margin:12px 0}
 #saveChoices button{display:flex;align-items:center;justify-content:center;gap:5px;border:0;min-height:40px;background:transparent;color:#726a60;font-size:14px;padding:5px 2px}
@@ -328,9 +333,14 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <div id="exportStage">
 <button id="motionDemo" type="button" aria-label="预览作品" disabled><canvas id="proof" width="540" height="720"></canvas><span id="motionBadge" hidden></span></button>
 <video id="clip" playsinline controls muted loop hidden></video>
-<img id="animationResult" alt="动态图片播放效果" hidden>
+<img id="stillResult" alt="高清原图，可长按保存" hidden><img id="animationResult" alt="动态图片播放效果" hidden>
 </div>
 <p id="info"></p>
+<div id="imageReadyPanel" hidden>
+<p class="saveStatus" role="status" id="imageStatus"></p>
+<a id="retryImage" class="fileLink" download>重新下载 PNG</a>
+<button id="shareImage" class="wide" hidden>分享或存入相册</button>
+<button id="backStill" class="link">返回图片选项</button></div>
 <div id="stillOptions">
 <button class="wide green" id="png">保存高清图片 · PNG</button>
 <button class="wide" id="overlay">透明边框与贴纸　PNG</button>
@@ -345,7 +355,7 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 </div>
 <button id="makeMovie" class="wide green">生成视频</button>
 <progress id="meter" max="100" hidden></progress><p id="movieHint" role="status"></p><button id="abortVideo" class="wide" hidden>取消生成</button>
-<div id="clipReady" hidden><button id="saveClip" class="wide green">保存视频</button><button class="wide" id="shareClip" hidden>分享或存入相册</button><button id="returnExport" class="link">返回设置</button></div>
+<div id="clipReady" hidden><a id="saveClip" class="fileLink" download>保存视频</a><p class="saveStatus" role="status" id="clipStatus"></p><button class="wide" id="shareClip" hidden>分享或存入相册</button><button id="returnExport" class="link">返回设置</button></div>
 </div></dialog>
 <div hidden id="toast"></div>
-<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-motion-v24.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script></html>
+<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-save-v25.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script></html>
