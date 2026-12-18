@@ -297,6 +297,7 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 #saveChoices svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #exportStage{display:grid;place-items:center;background:#eeece3;border-radius:14px;padding:12px;overflow:hidden}
 #box #motionDemo,#box #clip,#box #animationResult{position:relative;display:block;aspect-ratio:3/4;height:min(36vh,335px);height:min(36dvh,335px);width:auto;max-width:100%;min-width:0;border:0;border-radius:2px;padding:0;opacity:1;box-shadow:0 4px 15px #30241e2b;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#box #animationResult,#box #clip{object-fit:contain}
 #box #motionDemo:disabled{cursor:default}
 #box #proof{display:block;min-width:0;max-width:100%;object-fit:contain;width:100%;height:100%;pointer-events:none;box-shadow:none;margin:0}
 #motionBadge{position:absolute;top:8px;left:8px;line-height:1.5;border-radius:20px;font-size:12px;padding:3px 9px;background:#201b17b8;color:white;pointer-events:none}
@@ -335,7 +336,7 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <button class="wide" id="overlay">透明边框与贴纸　PNG</button>
 </div>
 <div id="motionOptions" hidden>
-<div id="liveOptions" hidden><p id="liveHint"></p><div class="liveTools"><span>松开回到封面</span><button id="playLive" class="link">播放一次</button></div></div>
+<div id="liveOptions" hidden><label class="row">动图格式<select id="liveFormat"><option value="gif">GIF · 通用</option><option value="native" id="nativeFormat">高清动图</option></select></label><p id="liveHint"></p><div class="liveTools"><span>松开回到封面</span><button id="playLive" class="link">播放一次</button></div></div>
 <div id="videoOptions" hidden>
 <label class="row">视频时长<select id="seconds"><option value="6">6 秒</option><option value="8" selected>8 秒</option><option value="12">12 秒</option></select></label>
 <label class="row entryOption">逐张贴入<input type="checkbox" role="switch" id="videoEntry"></label>
@@ -346,4 +347,4 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <div id="clipReady" hidden><button id="saveClip" class="wide green">保存视频</button><button class="wide" id="shareClip" hidden>分享或存入相册</button><button id="returnExport" class="link">返回设置</button></div>
 </div></dialog>
 <div hidden id="toast"></div>
-<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-motion-v14.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script></html>
+<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-motion-v16.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script></html>
