@@ -262,12 +262,7 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 })();
 </script><header><div class="brand"><img id="badge" width="40">冬日来信 <small>Winter Post</small></div><div class="row"><button id="mobileMode" aria-pressed="false">手机视图</button><button id="example" aria-pressed="false">照片示例</button><button id="preview">▷ 预览</button><button class="green" id="save">↓ 导出</button></div></header>
 <main><canvas id="art" width="1080" height="1440"></canvas><aside><button id="sheetGrip" aria-label="拖动调整画布大小，点按展开或收起面板"></button><nav><button data-page="5">主题</button><button data-page="3">排列</button><button data-page="0">照片</button><button data-page="4">边框</button><button data-page="1">贴纸</button><button data-page="2">文字</button><button data-page="6">动效</button></nav>
-<section hidden><div style="display:flex;gap:8px"><button class="wide red" id="batch">＋ 选择照片 · 最多 8 张</button><button id="appendPhotos" style="white-space:nowrap" hidden>补空位</button></div>
-<div id="androidPicker" hidden>
-<label><span id="browseLabel">文件多选</span><input type="file" multiple id="browsePhotos" aria-labelledby="browseLabel"></label>
-<button id="folderPick" hidden>文件夹多选</button>
-<small id="androidTip">长按第一张可多选。若仍只能单选，可选照片文件夹后在本页勾选，照片仅在本机处理。</small>
-</div><p class="row"><span id="count"></span><button id="photoVis" class="link" aria-pressed="false">隐藏照片</button><button class="link" id="shuffle">⇄ 打乱顺序</button></p><small id="layoutHint"></small><div id="grid"></div><div id="photoEdit"></div><button class="wide" id="toFrames">挑选照片边框 ›</button></section><section hidden><div id="decoTop"><b>圣诞装饰</b>
+<section hidden><button class="wide red" id="batch">＋ 选择照片 · 最多 8 张</button><p class="row"><span id="count"></span><button id="photoVis" class="link" aria-pressed="false">隐藏照片</button><button class="link" id="shuffle">⇄ 打乱顺序</button></p><small id="layoutHint"></small><div id="grid"></div><div id="photoEdit"></div><button class="wide" id="toFrames">挑选照片边框 ›</button></section><section hidden><div id="decoTop"><b>圣诞装饰</b>
 <div id="decoCards">
 <button data-deco="3" aria-expanded="false" aria-controls="lampTray"><canvas id="lightCard" width="480" height="180"></canvas><span>灯串</span></button>
 <button data-deco="2" aria-expanded="false" aria-controls="treePanel"><canvas id="treeCard" width="480" height="180"></canvas><span>树形线稿</span></button>
@@ -292,27 +287,8 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <div id="rimChips" role="group" aria-label="边框颜色"><label title="自定义颜色">＋<input type="color" id="rimCustom" aria-label="自定义边框颜色" value="#ab3946"></label></div></div><div id="edgeTabs"><button>圣诞 · 9</button><button>经典 · 9</button></div><button class="wide" id="festiveMix" style="background:#fff4e6;color:#992637;border:1px solid #ecd1b8;padding:8px;margin-bottom:8px">✦　整组圣诞混搭</button><div id="frameGrid"></div><small>点上方照片单独换框，或在画布上选中照片。</small></section>
 <section hidden><div class="row"><b>整套主题</b><button class="link" id="kitUndo" hidden>撤销切换</button></div><div id="kitList"></div><div class="layerRow"><span>显示贴纸</span><button type="button" class="layerToggle" role="switch" aria-label="显示贴纸" aria-checked="true"><i></i></button></div><small class="kitHelp">点白卡上的 ＋ 添加照片，切换主题保留已选照片。</small><div class="row themeLabel"><b>背景设计</b><small id="currentTheme"></small><button id="plain" type="button">纯白底</button></div><div class="row" id="themeApplyRow"><small>下方仅换背景</small><button class="green" id="applyTheme" title="搭配边框、贴纸和文字样式">搭配边框、贴纸和字效</button><button class="link" id="undoTheme" hidden>撤销</button></div><div id="themes"></div><div class="row"><button id="showGallery" class="link">查看全部 20 款 ›</button><button class="link" id="fresh">新主题 × 6</button><button id="exportPaper" class="link">保存背景 PNG</button></div><div class="row themeLabel" id="quickLabel"><b>主题配色</b><button id="restoreTone" class="link">恢复原色</button></div><div class="toneStrip" id="quickTones"></div><div id="innerPanel" hidden><div class="row themeLabel"><b>内页背景</b><small id="innerName"></small><button id="resetInner" class="link">跟随主题</button></div><div id="swatches"></div></div><label><input type="checkbox" id="trim" checked style="width:auto"> 节日线条装饰</label><br><span id="toneName" hidden></span></section>
 <div id="operationHint" class="row" style="margin:5px 0"><small>拖动贴纸移动，右下角旋转，左下角缩放</small><button id="undoSticker" hidden class="link">撤销删除</button></div><section hidden id="fxPanel"><div class="row"><b>画面动效</b><button class="link" id="fxPause">暂停播放</button><button class="link" id="fxReset">恢复默认</button></div><div id="fxCards"></div><small>覆盖范围从画面两侧向中间扩展，100% 覆盖全宽。</small><div class="fxFlags"><label><input type="checkbox" id="overPics" checked>叠在照片上</label><label><input type="checkbox" id="enterPics">逐张贴入</label></div></section><button id="fxJump">✧　动效设置　›</button><footer class="row"><small>3:4 竖版 · 仅在本机处理</small><button class="link" id="reset">恢复样板</button></footer></aside></main>
-<input type="file" accept="image/*" multiple hidden id="files"><input type="file" id="folderFiles" webkitdirectory multiple hidden>
-<dialog id="folderDialog" aria-labelledby="folderTitle">
-<div class="row"><strong id="folderTitle">勾选照片</strong><button class="link" id="folderCancel">取消</button></div>
-<small id="folderCount" aria-live="polite"></small><div id="folderGrid"></div>
-<div class="row"><button id="folderPrev">上一页</button><span id="folderPage"></span><button id="folderNext">下一页</button></div>
-<button class="wide green" id="folderDone">确认添加</button></dialog>
-<dialog id="album"><div class="row"><strong>主题设计</strong><button id="closeAlbum" class="link">关闭</button></div><div id="gallery"></div><small>选择后可换色。照片排列、文字和贴纸保持不变。</small></dialog><dialog id="layouts"><div class="row"><strong>选择照片排列 · 白底预览</strong><button id="layoutClose" class="link">关闭</button></div><div id="layoutBase"></div><div id="layoutGrid"></div><small>白底示例展示复古蜡笔拼贴。切换排列会保留当前主题和照片。</small></dialog><style>
+<input type="file" accept="image/*" multiple hidden id="files"><dialog id="album"><div class="row"><strong>主题设计</strong><button id="closeAlbum" class="link">关闭</button></div><div id="gallery"></div><small>选择后可换色。照片排列、文字和贴纸保持不变。</small></dialog><dialog id="layouts"><div class="row"><strong>选择照片排列 · 白底预览</strong><button id="layoutClose" class="link">关闭</button></div><div id="layoutBase"></div><div id="layoutGrid"></div><small>白底示例展示复古蜡笔拼贴。切换排列会保留当前主题和照片。</small></dialog><style>
 #box{width:min(414px,94vw);max-height:94vh;max-height:94dvh;padding:18px 20px 16px;color:#392f2b;overscroll-behavior:contain}
-#androidPicker:not([hidden]){display:flex;align-items:center;gap:10px;margin:8px 0}
-#androidPicker label{position:relative;flex:none;overflow:hidden;border:1px solid #d9d6ca;border-radius:10px;background:#fffdf8;color:#235342;padding:10px;font-size:13px;font-weight:600}
-#androidPicker label:focus-within{outline:2px solid #235342}
-#androidPicker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
-#androidPicker small{font-size:12px;line-height:1.5;margin:0;flex:1 1 135px}
-#androidPicker:not([hidden]){flex-wrap:wrap}
-#folderPick{font-size:13px;color:#235342;min-height:40px}
-#folderDialog{width:min(440px,96vw);padding:16px}
-#folderGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0;max-height:48vh;overflow:auto}
-#folderGrid button{margin:0;position:relative;aspect-ratio:1;min-width:0;overflow:hidden;border-radius:10px;padding:0}
-#folderGrid canvas{display:block;width:100%;height:100%}
-#folderGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #235342}
-#folderGrid button[aria-pressed=true]::after{content:attr(data-index);position:absolute;top:4px;right:4px;background:#235342;color:white;border-radius:50%;width:23px;line-height:23px}
 #box::backdrop{background:#1f241f66}
 #box .albumAction{background:#235342;color:white;min-height:46px}
 #box a.fileLink.altDownload{background:#f1eee6;color:#235342;font-size:14px;padding:11px}
@@ -388,7 +364,7 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <div id="clipReady" hidden><a id="saveClip" class="fileLink" download>保存视频</a><p class="saveStatus" role="status" id="clipStatus"></p><button class="wide" id="shareClip" hidden>分享或存入相册</button><button id="returnExport" class="link">返回设置</button></div>
 </div></dialog>
 <div hidden id="toast"></div>
-<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-picker-v39.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script>
+<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-picker-v40.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script>
 <script>
 // All historical sharing links point to the same editor. Keep unrelated query data.
 (function(){
