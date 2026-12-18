@@ -346,7 +346,7 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <button class="wide" id="overlay">透明边框与贴纸　PNG</button>
 </div>
 <div id="motionOptions" hidden>
-<div id="liveOptions" hidden><label class="row">导出格式<select id="liveFormat"><option value="shareGif" selected>GIF · 自动适配</option><option value="gif">GIF · 高清</option><option value="smallGif">GIF · 小文件</option><option value="native" id="nativeFormat">高清动图</option></select></label><p id="liveHint"></p><div class="liveTools"><span>松开回到封面</span><button id="playLive" class="link">播放一次</button></div></div>
+<div id="liveOptions" hidden><label class="row">导出格式<select id="liveFormat"><option value="apple">iPhone 实况配对包</option><option value="android">安卓动态照片</option><option value="shareGif" selected>GIF · 自动适配</option><option value="gif">GIF · 高清</option><option value="smallGif">GIF · 小文件</option><option value="native" id="nativeFormat">高清动图</option></select></label><p id="liveHint"></p><div class="liveTools"><span>松开回到封面</span><button id="playLive" class="link">播放一次</button></div></div>
 <div id="videoOptions" hidden>
 <label class="row">视频模式<select id="videoMode"><option value="standard">标准视频</option><option value="moments">朋友圈视频 · MP4</option></select></label>
 <label class="row">视频时长<select id="seconds"><option value="6">6 秒</option><option value="8" selected>8 秒</option><option value="12">12 秒</option></select></label>
@@ -355,7 +355,7 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 </div>
 <button id="makeMovie" class="wide green">生成视频</button>
 <progress id="meter" max="100" hidden></progress><p id="movieHint" role="status"></p><button id="abortVideo" class="wide" hidden>取消生成</button>
-<div id="clipReady" hidden><a id="saveClip" class="fileLink" download>保存视频</a><p class="saveStatus" role="status" id="clipStatus"></p><button class="wide" id="shareClip" hidden>分享或存入相册</button><button id="returnExport" class="link">返回设置</button></div>
+<div id="clipReady" hidden><a id="deviceSource" class="link" hidden download>仅用 iPhone？下载 3 秒转实况素材 · MP4</a><a id="saveClip" class="fileLink" download>保存视频</a><p class="saveStatus" role="status" id="clipStatus"></p><button class="wide" id="shareClip" hidden>分享或存入相册</button><button id="returnExport" class="link">返回设置</button></div>
 </div></dialog>
 <div hidden id="toast"></div>
-<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-save-v25.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script></html>
+<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-live-v26.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script></html>
