@@ -262,7 +262,7 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 })();
 </script><header><div class="brand"><img id="badge" width="40">冬日来信 <small>Winter Post</small></div><div class="row"><button id="mobileMode" aria-pressed="false">手机视图</button><button id="example" aria-pressed="false">照片示例</button><button id="preview">▷ 预览</button><button class="green" id="save">↓ 导出</button></div></header>
 <main><canvas id="art" width="1080" height="1440"></canvas><aside><button id="sheetGrip" aria-label="拖动调整画布大小，点按展开或收起面板"></button><nav><button data-page="5">主题</button><button data-page="3">排列</button><button data-page="0">照片</button><button data-page="4">边框</button><button data-page="1">贴纸</button><button data-page="2">文字</button><button data-page="6">动效</button></nav>
-<section hidden><button class="wide red" id="batch">＋ 选择照片 · 最多 8 张</button><p class="row"><span id="count"></span><button id="photoVis" class="link" aria-pressed="false">隐藏照片</button><button class="link" id="shuffle">⇄ 打乱顺序</button></p><small id="layoutHint"></small><div id="grid"></div><div id="photoEdit"></div><button class="wide" id="toFrames">挑选照片边框 ›</button></section><section hidden><div id="decoTop"><b>圣诞装饰</b>
+<section hidden><div style="display:flex;gap:8px"><button class="wide red" id="batch">＋ 选择照片 · 最多 8 张</button><button id="appendPhotos" style="white-space:nowrap" hidden>补空位</button></div><p class="row"><span id="count"></span><button id="photoVis" class="link" aria-pressed="false">隐藏照片</button><button class="link" id="shuffle">⇄ 打乱顺序</button></p><small id="layoutHint"></small><div id="grid"></div><div id="photoEdit"></div><button class="wide" id="toFrames">挑选照片边框 ›</button></section><section hidden><div id="decoTop"><b>圣诞装饰</b>
 <div id="decoCards">
 <button data-deco="3" aria-expanded="false" aria-controls="lampTray"><canvas id="lightCard" width="480" height="180"></canvas><span>灯串</span></button>
 <button data-deco="2" aria-expanded="false" aria-controls="treePanel"><canvas id="treeCard" width="480" height="180"></canvas><span>树形线稿</span></button>
@@ -347,4 +347,4 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <div id="clipReady" hidden><button id="saveClip" class="wide green">保存视频</button><button class="wide" id="shareClip" hidden>分享或存入相册</button><button id="returnExport" class="link">返回设置</button></div>
 </div></dialog>
 <div hidden id="toast"></div>
-<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-motion-v16.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script></html>
+<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-motion-v17.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script></html>
