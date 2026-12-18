@@ -336,8 +336,9 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <button class="wide" id="overlay">透明边框与贴纸　PNG</button>
 </div>
 <div id="motionOptions" hidden>
-<div id="liveOptions" hidden><label class="row">导出格式<select id="liveFormat"><option value="moments" selected>朋友圈 GIF 动效（MP4）</option><option value="gif">GIF · 高清</option><option value="smallGif">GIF · 小文件</option><option value="native" id="nativeFormat">高清动图</option></select></label><p id="liveHint"></p><div class="liveTools"><span>松开回到封面</span><button id="playLive" class="link">播放一次</button></div></div>
+<div id="liveOptions" hidden><label class="row">导出格式<select id="liveFormat"><option value="shareGif" selected>GIF · 自动适配</option><option value="gif">GIF · 高清</option><option value="smallGif">GIF · 小文件</option><option value="native" id="nativeFormat">高清动图</option></select></label><p id="liveHint"></p><div class="liveTools"><span>松开回到封面</span><button id="playLive" class="link">播放一次</button></div></div>
 <div id="videoOptions" hidden>
+<label class="row">视频模式<select id="videoMode"><option value="standard">标准视频</option><option value="moments">朋友圈视频 · MP4</option></select></label>
 <label class="row">视频时长<select id="seconds"><option value="6">6 秒</option><option value="8" selected>8 秒</option><option value="12">12 秒</option></select></label>
 <label class="row entryOption">逐张贴入<input type="checkbox" role="switch" id="videoEntry"></label>
 <p id="effectsList"></p>
@@ -347,4 +348,4 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <div id="clipReady" hidden><button id="saveClip" class="wide green">保存视频</button><button class="wide" id="shareClip" hidden>分享或存入相册</button><button id="returnExport" class="link">返回设置</button></div>
 </div></dialog>
 <div hidden id="toast"></div>
-<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-motion-v23.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script></html>
+<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-motion-v24.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script></html>
