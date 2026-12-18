@@ -348,6 +348,7 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <button id="shareImage" class="wide" hidden>分享或存入相册</button>
 <button id="backStill" class="link">返回图片选项</button></div>
 <div id="stillOptions">
+<p hidden class="saveStatus" id="albumHint" role="status"></p>
 <button class="wide green" id="png">保存高清图片 · PNG</button>
 <button class="wide" id="overlay">透明边框与贴纸　PNG</button>
 </div>
@@ -363,7 +364,7 @@ if(!window.CanvasRenderingContext2D||!window.Path2D){window.bootFail('浏览器�
 <div id="clipReady" hidden><a id="saveClip" class="fileLink" download>保存视频</a><p class="saveStatus" role="status" id="clipStatus"></p><button class="wide" id="shareClip" hidden>分享或存入相册</button><button id="returnExport" class="link">返回设置</button></div>
 </div></dialog>
 <div hidden id="toast"></div>
-<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-video-v30.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script>
+<script>window.bootStep(1,'正在加载编辑器脚本')</script><script src="./editor-save-v31.js" onerror="window.bootFail('无法下载编辑器脚本，请检查网络后重新加载。')"></script>
 <script>
 // All historical sharing links point to the same editor. Keep unrelated query data.
 (function(){
